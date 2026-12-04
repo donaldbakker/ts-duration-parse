@@ -30,3 +30,10 @@ Returns the total duration in seconds. Throws `TypeError` for non-strings and `S
 ### `formatDuration(totalSeconds: number): string`
 
 Returns a compact string such as `'1d2h3m4s'`. Throws `TypeError` for non-finite numbers and `RangeError` for negative durations.
+
+## Design notes
+
+The window stores values eagerly rather than keeping running aggregates. Running
+sums drift with floating point over long streams, and recomputing from a small
+buffer is cheap enough that the drift is not worth the speed.
+
